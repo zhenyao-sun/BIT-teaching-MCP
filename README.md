@@ -1,10 +1,24 @@
 # BIT-teaching-MCP
 
-北理工教学工具的本地 MCP 导航目录。Codex 可以按关键词找到组件，获取安装入口、接入步骤、代表工具和验收状态。安装、登录和业务调用由各组件分别处理。导航目录本身只需要 Node.js 和 Codex。
+北理工教学工具导航。把仓库链接发给 Codex，就可以查看乐学、教学大厅和钉钉的工具入口。
+
+## 把这个链接发给 Codex
+
+在能访问 GitHub 的 Codex 对话里，直接发送这一行即可开始查看目录。
+
+```text
+https://github.com/zhenyao-sun/BIT-teaching-MCP
+```
+
+### Codex 如何读取目录
+
+1. 把这个仓库当作教学工具导航入口，直接读取公开的 [routes.json](https://raw.githubusercontent.com/zhenyao-sun/BIT-teaching-MCP/main/routes.json)。其中列有各组件的用途、获取地址、接入步骤、代表工具和验收状态。
+2. 用户只发链接时，简短介绍当前三个入口及适用任务，并请用户告诉你想做什么。用户同时给出任务时，按目录匹配合适的入口，给出对应的获取方式或使用已接入的组件完成该请求。
+3. 浏览目录时直接读取公开文件即可。开始实际查询或操作时，按所选组件的说明完成所需接入和登录。
 
 ## 接入 Codex
 
-在 macOS 上准备 Node.js 22 或更新版本，然后运行以下命令。
+如果希望把目录查询固定为本地 MCP 工具，可以在 macOS 上使用 Node.js 22 或更新版本，按以下方式接入。
 
 ```sh
 git clone https://github.com/zhenyao-sun/BIT-teaching-MCP.git
