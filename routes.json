@@ -1,0 +1,66 @@
+[
+  {
+    "id": "lexuemcp",
+    "kind": "mcp",
+    "name": "lexueMCP",
+    "summary": "北理工新乐学教师端。适合查课程、作业、课件和课程公告。",
+    "keywords": ["乐学", "新乐学", "课程", "作业", "未交作业", "学生提交", "课件", "课程公告"],
+    "links": {
+      "acquire": "https://github.com/zhenyao-sun/lexueMCP",
+      "docs": "https://github.com/zhenyao-sun/lexueMCP/blob/main/README.md",
+      "evidence": "https://github.com/zhenyao-sun/lexueMCP/blob/main/CAPABILITIES.md"
+    },
+    "setup": [
+      "按组件 README 在 macOS 上安装依赖并单独配置本地 STDIO MCP。",
+      "需要访问课程时，调用该组件的 lexue_open_login，在专用 Chrome 中完成学校认证。"
+    ],
+    "examples": [
+      { "name": "lexue_list_courses", "description": "读取教师课程列表，可按课程名称、学期和课程代码筛选。" },
+      { "name": "lexue_list_assignments", "description": "读取指定课程的作业列表。真实空列表和模拟非空列表已验证。" },
+      { "name": "lexue_list_courseware", "description": "读取课件列表。真实空列表和模拟非空列表已验证。" },
+      { "name": "lexue_list_announcements", "description": "读取课程公告列表。真实空列表已验证。" }
+    ],
+    "status": "已验收真实课程列表、设置和部分列表读取。非空作业、提交明细和写入以组件能力目录的分项状态为准。"
+  },
+  {
+    "id": "jxzxehallmcp",
+    "kind": "mcp",
+    "name": "jxzxehallMCP",
+    "summary": "北理工本硕博一体化教学系统教师端。适合查课表、教学班名单、监考安排和其他教务服务。",
+    "keywords": ["教学大厅", "本硕博一体化教学系统", "教务", "课表", "教学班", "名单", "监考", "监考安排", "调停课", "空闲教室"],
+    "links": {
+      "acquire": "https://github.com/zhenyao-sun/jxzxehallMCP",
+      "docs": "https://github.com/zhenyao-sun/jxzxehallMCP/blob/main/README.md",
+      "evidence": "https://github.com/zhenyao-sun/jxzxehallMCP/blob/main/CAPABILITIES.md"
+    },
+    "setup": [
+      "按组件 README 在 macOS 上安装依赖并单独配置本地 STDIO MCP。",
+      "调用 jxzx_open_portal，在该组件的专用 Chrome 中完成学校认证。"
+    ],
+    "examples": [
+      { "name": "jxzx_list_services", "description": "查看当前教师账号可访问的教学大厅服务。" },
+      { "name": "jxzx_read_service", "description": "读取指定服务的可见信息，监考安排使用 app=invigilation。" }
+    ],
+    "status": "已验收 15 个真实应用的起始页读取。查询明细、导出、草稿和上传仍按组件能力目录逐项核验。"
+  },
+  {
+    "id": "dws",
+    "kind": "cli",
+    "name": "钉钉 Workspace CLI（dws）",
+    "summary": "钉钉官方命令行工具。适合查钉钉群消息、群聊和日程。",
+    "keywords": ["钉钉", "DingTalk", "钉钉群", "钉钉群消息", "群聊", "群消息", "消息", "日程"],
+    "links": {
+      "acquire": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli",
+      "docs": "https://open.dingtalk.com/dingtalk-dev/wiki"
+    },
+    "setup": [
+      "按官方仓库说明安装 dws，或运行 dws --version 检查现有安装。",
+      "使用钉钉业务命令前，在 CLI 中按需运行 dws auth login 完成认证。"
+    ],
+    "examples": [
+      { "name": "dws chat +chat-messages --help", "description": "查看读取指定群聊或单聊消息的用法。" },
+      { "name": "dws calendar +agenda --help", "description": "查看按时间范围查日程的用法。" }
+    ],
+    "status": "开发机已核对 v1.0.69 的版本输出和上述命令帮助。目录验收未调用钉钉业务。"
+  }
+]

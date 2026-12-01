@@ -1,0 +1,15 @@
+{
+  "name": "bit-teaching-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "北理工教学工具与跨平台 skill 的本地导航目录",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node src/main.js", "test": "node --test test/*.test.js" },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": { "@modelcontextprotocol/client": "2.2.0" }
+}
