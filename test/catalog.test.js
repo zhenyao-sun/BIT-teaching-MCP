@@ -18,6 +18,7 @@ test('教学关键词、整句与多系统搜索', async () => {
   assert.deepEqual(ids(searchCatalog(catalog, '钉钉群消息')), ['dws'])
   assert.deepEqual(ids(searchCatalog(catalog, ' ＤＷＳ ')), ['dws'])
   assert.deepEqual(ids(searchCatalog(catalog, '先查作业再看钉钉群消息')), ['lexuemcp', 'dws'])
+  assert.deepEqual(ids(searchCatalog(catalog, '请把群附件里的 PDF 讲义传过去')), ['lexuemcp', 'dws'])
   assert.deepEqual(ids(searchCatalog(catalog, '课件 课表')), ['lexuemcp', 'jxzxehallmcp'])
   assert.deepEqual(searchCatalog(catalog, '光谱观测'), [])
 })

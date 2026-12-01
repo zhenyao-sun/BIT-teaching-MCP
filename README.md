@@ -46,6 +46,12 @@ codex mcp add bit-teaching -- "$(command -v node)" "$PWD/src/main.js"
 
 找到条目后，按详情里的说明分别注册上游 MCP，或按钉钉官方说明安装并登录 `dws`。后续业务能力以组件文档和当前账号权限为准。
 
+### 把钉钉群里的 PDF 讲义同步到乐学
+
+1. 用 `dws chat +chat-search` 和 `lexue_list_courses` 核对来源群及目标课程。有跨学期同名课程时，结合学期、群名称和课程代码确定对应班次。
+2. 用 `dws chat +search-msg` 按会话、发送人、文件类型和所需时间段查询。核对分页及会话、发送人范围后，按资源编号用 `dws chat +messages-resource-download` 下载属于本次任务的 PDF。
+3. 用 `lexue_list_courseware` 查已有标题。遇到同名文件时，先用 `lexue_get_activity` 核对，再决定是否上传。用 `lexue_upload_courseware` 保存新增的参考资料，逐份检查保存状态及附件。需要向学生发布时，按用户明确要求选择发布。
+
 ## 登记新入口
 
 在 [`routes.json`](routes.json) 数组中加入一个对象。`kind` 可选 `mcp`、`cli` 或 `skill`，`id` 使用唯一的稳定编号。`links.acquire` 填 HTTPS 获取地址，`links.docs` 和 `links.evidence` 可补充使用说明和验收依据。skill 条目的 `dependsOn` 填写已登记的组件编号，由 Codex 按对应 skill 执行流程。以下是结构示例，`example.invalid` 用来标记演示地址。

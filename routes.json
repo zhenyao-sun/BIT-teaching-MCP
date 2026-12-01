@@ -4,7 +4,7 @@
     "kind": "mcp",
     "name": "lexueMCP",
     "summary": "北理工新乐学教师端。适合查课程、作业、课件和课程公告。",
-    "keywords": ["乐学", "新乐学", "课程", "作业", "未交作业", "学生提交", "课件", "课程公告"],
+    "keywords": ["乐学", "新乐学", "课程", "作业", "未交作业", "学生提交", "课件", "讲义", "课程公告"],
     "links": {
       "acquire": "https://github.com/zhenyao-sun/lexueMCP",
       "docs": "https://github.com/zhenyao-sun/lexueMCP/blob/main/README.md",
@@ -17,7 +17,9 @@
     "examples": [
       { "name": "lexue_list_courses", "description": "读取教师课程列表，可按课程名称、学期和课程代码筛选。" },
       { "name": "lexue_list_assignments", "description": "读取指定课程的作业列表。真实空列表和模拟非空列表已验证。" },
-      { "name": "lexue_list_courseware", "description": "读取课件列表。真实空列表和模拟非空列表已验证。" },
+      { "name": "lexue_list_courseware", "description": "读取课件列表与可见发布状态，用于核对已有标题。" },
+      { "name": "lexue_get_activity", "description": "按课程编号、模块和精确标题回查参考资料及附件全名。" },
+      { "name": "lexue_upload_courseware", "description": "把本地文件保存为指定课程的参考资料，默认未发布。" },
       { "name": "lexue_list_announcements", "description": "读取课程公告列表。真实空列表已验证。" }
     ],
     "status": "已验收真实课程列表、设置和部分列表读取。非空作业、提交明细和写入以组件能力目录的分项状态为准。"
@@ -48,19 +50,23 @@
     "kind": "cli",
     "name": "钉钉 Workspace CLI（dws）",
     "summary": "钉钉官方命令行工具。适合查钉钉群消息、群聊和日程。",
-    "keywords": ["钉钉", "DingTalk", "钉钉群", "钉钉群消息", "群聊", "群消息", "消息", "日程"],
+    "keywords": ["钉钉", "DingTalk", "钉钉群", "钉钉群消息", "群聊", "群消息", "群文件", "群附件", "消息", "日程"],
     "links": {
       "acquire": "https://github.com/DingTalk-Real-AI/dingtalk-workspace-cli",
       "docs": "https://open.dingtalk.com/dingtalk-dev/wiki"
     },
     "setup": [
       "按官方仓库说明安装 dws，或运行 dws --version 检查现有安装。",
-      "使用钉钉业务命令前，在 CLI 中按需运行 dws auth login 完成认证。"
+      "先运行 dws auth status 检查当前组织和登录状态，必要时再运行 dws auth login。",
+      "如遇认证锁文件权限错误，在可正常访问 CLI 本地配置且已获授权的环境中重试。"
     ],
     "examples": [
       { "name": "dws chat +chat-messages --help", "description": "查看读取指定群聊或单聊消息的用法。" },
+      { "name": "dws chat +chat-search --help", "description": "查找群名称并核对群会话编号。" },
+      { "name": "dws chat +search-msg --help", "description": "按群会话、发送人、文件类型和时间范围查询，并检查分页是否完整。" },
+      { "name": "dws chat +messages-resource-download --help", "description": "按文件消息的资源编号下载选中的附件。" },
       { "name": "dws calendar +agenda --help", "description": "查看按时间范围查日程的用法。" }
     ],
-    "status": "开发机已核对 v1.0.69 的版本输出和上述命令帮助。目录验收未调用钉钉业务。"
+    "status": "已在 v1.0.69 核对群查找、按发送人搜索文件和下载指定附件。实际可读范围取决于账号权限和查询时间范围。"
   }
 ]
